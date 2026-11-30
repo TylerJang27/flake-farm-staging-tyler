@@ -35,7 +35,8 @@ else
 fi
 
 ASSET="trunk-analytics-cli-${PLATFORM}.tar.gz"
-URL="https://github.com/${REPO}/releases/latest/download/${ASSET}"
+VERSION="$(curl -fsSL --retry 3 https://trunk.io/releases/analytics-cli/prod/channel-1.json | cut -d'"' -f4)"
+URL="https://github.com/${REPO}/releases/download/${VERSION}/${ASSET}"
 
 echo "Downloading and installing ${ASSET}…"
 curl -fL --retry 3 "${URL}" | tar -xz

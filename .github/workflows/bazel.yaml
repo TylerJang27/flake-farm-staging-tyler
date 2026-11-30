@@ -27,9 +27,10 @@ jobs:
       - name: Process test results
         # Run this step even if the test step ahead fails
         if: ${{ always() }}
-        uses: trunk-io/analytics-uploader@main
+        uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}/v2
         with:
           bazel-bep-path: build_events.json
           org-slug: ${{ vars.ORG_SLUG }}

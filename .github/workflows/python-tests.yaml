@@ -40,9 +40,10 @@ jobs:
       - name: Process pytest results
         # Run this step even if the test step ahead fails
         if: ${{ always() }}
-        uses: trunk-io/analytics-uploader@main
+        uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}/v2
         with:
           # Path to your test results.
           junit-paths: python/results/pytest/pytest_test.xml
@@ -68,9 +69,10 @@ jobs:
       - name: Process robotframework results
         # Run this step even if the test step ahead fails
         if: ${{ always() }}
-        uses: trunk-io/analytics-uploader@main
+        uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}/v2
         with:
           # Path to your test results.
           junit-paths: python/results/robotframework/robot_test.xml
