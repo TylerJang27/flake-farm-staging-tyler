@@ -34,6 +34,7 @@ jobs:
         uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}
         with:
           # Path to your test results.
           # This path should match the LogFilePath used in the dotnet test command.

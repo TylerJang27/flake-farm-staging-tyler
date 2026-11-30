@@ -40,6 +40,7 @@ jobs:
         uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}
         with:
           # Path to your test results.
           junit-paths: javascript/tests/mocha/mocha_test.xml
@@ -63,6 +64,7 @@ jobs:
         uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}
         with:
           # Path to your test results.
           junit-paths: "**/junitresults-*.xml"
@@ -86,6 +88,7 @@ jobs:
         uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}
         with:
           # Path to your test results.
           junit-paths: "**/*_test.xml"
@@ -109,6 +112,7 @@ jobs:
         uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}
         with:
           # Path to your test results.
           junit-paths: tests/playwright/junitresults-playwright.xml
