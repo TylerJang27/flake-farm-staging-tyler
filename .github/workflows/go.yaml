@@ -43,7 +43,7 @@ jobs:
         uses: trunk-io/analytics-uploader@v3
         env:
           TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
-          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}
+          TRUNK_API_URL: ${{ vars.TRUNK_API_ENDPOINT }}/v2
         with:
           # Path to your test results.
           junit-paths: "**/go-*_test.xml"
