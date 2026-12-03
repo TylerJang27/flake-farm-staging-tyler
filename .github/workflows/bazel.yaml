@@ -8,7 +8,32 @@ on:
   pull_request: {}
 
 jobs:
+  dynamic-ci:
+    name: Dynamic CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      bazel_test: ${{ steps.dynamic-ci.outputs.bazel_test }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+      - id: dynamic-ci
+        uses: trunk-io/dynamic-ci@v1
+        with:
+          token: ${{ secrets.TRUNK_API_TOKEN }}
+        env:
+          TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+
   bazel_test:
+    needs: [dynamic-ci]
+    if: >-
+      !cancelled() &&
+      needs.dynamic-ci.outputs.bazel_test != 'false'
     runs-on: ubuntu-latest
 
     steps:
