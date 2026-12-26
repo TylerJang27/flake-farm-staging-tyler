@@ -6,16 +6,44 @@ on:
   pull_request: {}
 
 jobs:
+  dynamic-ci:
+    name: Dynamic CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      python_test: ${{ steps.dynamic-ci.outputs.python_test }}
+      python_test-matrix: ${{ steps.dynamic-ci.outputs.python_test-matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+      - id: dynamic-ci
+        uses: trunk-io/dynamic-ci@v1
+        with:
+          token: ${{ secrets.TRUNK_API_TOKEN }}
+        env:
+          TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+
   python_test:
+    needs: [dynamic-ci]
+    if: >-
+      !cancelled() &&
+      needs.dynamic-ci.outputs.python_test != 'false'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            variant: linux
-          - os: macos-latest
-            variant: macOS
+      matrix: >-
+        ${{ fromJSON(
+          needs.dynamic-ci.outputs.python_test-matrix ||
+          '{"include":[
+            {"os":"ubuntu-latest","variant":"linux"},
+            {"os":"macos-latest","variant":"macOS"}
+          ]}'
+        ) }}
 
     steps:
       - uses: actions/checkout@v4
@@ -96,3 +124,10 @@ jobs:
             python/results/**/*_test.xml
             python/**/*_test.xml
           retention-days: 7
+
+  python_test-pass:
+    needs: [python_test]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[[ "${{ needs.python_test.result }}" =~ ^(success|skipped)$ ]]'

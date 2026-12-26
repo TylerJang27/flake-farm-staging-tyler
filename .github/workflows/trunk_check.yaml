@@ -9,7 +9,32 @@ permissions:
   checks: write
 
 jobs:
+  dynamic-ci:
+    name: Dynamic CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      trunk_check: ${{ steps.dynamic-ci.outputs.trunk_check }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+      - id: dynamic-ci
+        uses: trunk-io/dynamic-ci@v1
+        with:
+          token: ${{ secrets.TRUNK_API_TOKEN }}
+        env:
+          TRUNK_PUBLIC_API_ADDRESS: ${{ vars.TRUNK_API_ENDPOINT }}
+
   trunk_check:
+    needs: [dynamic-ci]
+    if: >-
+      !cancelled() &&
+      needs.dynamic-ci.outputs.trunk_check != 'false'
     name: Trunk Check
     runs-on: ubuntu-latest
 
